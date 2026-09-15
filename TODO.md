@@ -34,3 +34,8 @@ not forgotten. Add to this as things come up.
   `src/lib/services-data.ts` as a single source of truth, so this is a
   routing change, not a rewrite, if more SEO surface is wanted later.
 - **Terms / legal notice page.** Low priority per the original brief.
+- **Vercel Speed Insights.** Code's already wired in (`<SpeedInsights />`
+  in `src/app/layout.tsx`, package installed) — it just needs to be
+  enabled on the Vercel project (Analytics tab → Speed Insights), which
+  requires upgrading off the free Hobby plan. Dormant and harmless until
+  then; no code changes needed if/when you upgrade.
