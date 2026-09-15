@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { clashDisplay, generalSans, instrumentSerif } from "./fonts";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { QuoteModalProvider } from "@/lib/quote-modal-context";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </QuoteModalProvider>
         </ThemeProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
