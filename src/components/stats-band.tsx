@@ -10,7 +10,7 @@ const STATS = [
   {
     prefix: "Big ",
     accent: "4",
-    label: "EY & Deloitte heritage",
+    label: "EY & Deloitte pedigree",
   },
   {
     prefix: "SAP · Oracle · ",
