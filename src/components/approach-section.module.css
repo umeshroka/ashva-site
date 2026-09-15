@@ -1,0 +1,81 @@
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 100px;
+}
+
+.left {
+  position: sticky;
+  top: 140px;
+  align-self: start;
+}
+
+.leftBody {
+  color: var(--paper-dim);
+  margin-top: 28px;
+  max-width: 38ch;
+  line-height: 1.75;
+}
+
+.founderStrip {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  font-weight: 500;
+}
+
+.founderStrip b {
+  color: var(--paper);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.principle {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.principle:first-child {
+  padding-top: 8px;
+}
+
+.num {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--acid);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.principle h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+}
+
+.principle p {
+  color: var(--paper-dim);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 50ch;
+}
+
+@media (max-width: 1080px) {
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .left {
+    position: static;
+  }
+}

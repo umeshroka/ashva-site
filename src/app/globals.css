@@ -1,40 +1,59 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0d0d12;
+  --ink-2: #14141b;
+  --paper: #f4f2ec;
+  --paper-dim: rgba(244, 242, 236, 0.55);
+  --paper-faint: rgba(244, 242, 236, 0.32);
+  --hairline: rgba(244, 242, 236, 0.12);
+  --acid: #c5e86c;
+  --acid-deep: #9dc44d;
+  --acid-bright: #c5e86c;
+  --nav-bg: rgba(13, 13, 18, 0.97);
+  --danger: #ff6b6b;
+
+  --display: var(--font-display), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+  --body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.light {
+  --ink: #f2f0e9;
+  --ink-2: #eae7de;
+  --paper: #16161c;
+  --paper-dim: rgba(22, 22, 28, 0.65);
+  --paper-faint: rgba(22, 22, 28, 0.42);
+  --hairline: rgba(22, 22, 28, 0.14);
+  --acid: #5f8326;
+  --acid-deep: #4f6e1f;
+  --nav-bg: rgba(242, 240, 233, 0.97);
+  --danger: #c1364a;
+  /* --acid-bright is intentionally not overridden: filled buttons and the
+     service-row wipe stay bright green in both themes. */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
 }
 
 a {
@@ -42,8 +61,120 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Several triggers that used to be anchors are real buttons now (they open
+   the quote modal, not navigate) — reset them to look like the plain text/
+   flex content they wrap, not browser default button chrome. */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+::selection {
+  background: var(--acid-bright);
+  color: #0d0d12;
+}
+
+/* ── Focus ── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Grain ── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -10%);
+  }
+  20% {
+    transform: translate(-15%, 5%);
+  }
+  30% {
+    transform: translate(7%, -25%);
+  }
+  40% {
+    transform: translate(-5%, 25%);
+  }
+  50% {
+    transform: translate(-15%, 10%);
+  }
+  60% {
+    transform: translate(15%, 0%);
+  }
+  70% {
+    transform: translate(0%, 15%);
+  }
+  80% {
+    transform: translate(3%, 35%);
+  }
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}
+
+/* Keeps anchor-link targets clear of the fixed nav on jump. */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Shared content-width wrapper, reused across every section. */
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Base section padding. Deliberately a bare element selector (not a class)
+   so section-specific overrides (e.g. the CTA's own padding) always win on
+   specificity, regardless of CSS Modules bundling order. */
+section {
+  padding: 150px 48px;
+  position: relative;
+}
+
+@media (max-width: 1080px) {
+  section {
+    padding: 104px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 84px 20px;
   }
 }

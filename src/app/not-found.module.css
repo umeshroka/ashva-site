@@ -1,0 +1,44 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px;
+  gap: 24px;
+}
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  font-weight: 500;
+}
+
+.h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(48px, 10vw, 138px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--acid);
+}
+
+.body {
+  color: var(--paper-dim);
+  font-size: 18px;
+  max-width: 44ch;
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,118 @@
+.heading {
+  margin-bottom: 90px;
+  max-width: 14ch;
+}
+
+.odooNote {
+  color: var(--paper-dim);
+  font-size: 16px;
+  margin-top: 28px;
+  max-width: 54ch;
+  line-height: 1.7;
+}
+
+.odooNote a {
+  color: var(--acid);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: opacity 0.2s;
+}
+
+.odooNote a:hover {
+  opacity: 0.72;
+}
+
+.emphasis {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+}
+
+.rows {
+  border-top: 1px solid var(--hairline);
+}
+
+.row {
+  display: block;
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: var(--acid-bright);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row:hover .bg {
+  transform: scaleY(1);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 44px 28px;
+  transition: color 0.35s;
+}
+
+.row:hover .inner {
+  color: #0d0d12;
+}
+
+.idx {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  opacity: 0.5;
+}
+
+.name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 54px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tag {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.55;
+  max-width: 30ch;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.arr {
+  font-size: 26px;
+  opacity: 1;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row:hover .tag .arr {
+  transform: translateX(8px) rotate(-45deg);
+}
+
+@media (max-width: 1080px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 34px 4px;
+  }
+  .tag {
+    text-align: left;
+    justify-content: space-between;
+    max-width: none;
+  }
+}

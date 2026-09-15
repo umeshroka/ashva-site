@@ -1,0 +1,38 @@
+.manifesto {
+  text-align: center;
+  padding: 170px 48px;
+}
+
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 56px);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  max-width: 26ch;
+  margin: 0 auto;
+}
+
+.highlight {
+  color: var(--acid);
+}
+
+.caption {
+  margin-top: 44px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .manifesto {
+    padding: 104px 20px;
+  }
+  .caption {
+    margin-top: 28px;
+    font-size: 11px;
+  }
+}
