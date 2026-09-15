@@ -34,6 +34,3 @@ not forgotten. Add to this as things come up.
   `src/lib/services-data.ts` as a single source of truth, so this is a
   routing change, not a rewrite, if more SEO surface is wanted later.
 - **Terms / legal notice page.** Low priority per the original brief.
-- **Resend sending domain.** Once `ashva.asia` is verified as a sending
-  domain in Resend, update the `RESEND_FROM_EMAIL` env var to send from
-  `hello@ashva.asia` instead of the `onboarding@resend.dev` placeholder.
