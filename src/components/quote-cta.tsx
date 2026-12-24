@@ -4,12 +4,19 @@ import shared from "@/styles/section.module.css";
 import buttons from "@/styles/buttons.module.css";
 import styles from "./quote-cta.module.css";
 
-export function QuoteCta() {
+// `lead` is an optional line above the heading, used by the case studies to
+// tie the call to action back to the story just told.
+export function QuoteCta({ lead }: { lead?: string }) {
   return (
     <section id="quote" className={styles.cta} aria-labelledby="quote-heading">
       <Reveal className={`${shared.kicker} ${styles.kicker}`}>
         Start here
       </Reveal>
+      {lead && (
+        <Reveal as="p" delay={1} className={styles.lead}>
+          {lead}
+        </Reveal>
+      )}
       <Reveal
         as="h2"
         delay={1}

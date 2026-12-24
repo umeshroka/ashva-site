@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NAV_LINKS } from "@/lib/nav-links";
 import { SERVICES } from "@/lib/services-data";
 import { Wordmark } from "@/components/wordmark";
@@ -19,9 +20,9 @@ export function Footer() {
           <p className={styles.footLabel}>Services</p>
           <div className={styles.footLinks}>
             {SERVICES.map((service) => (
-              <a key={service.slug} href="#services">
+              <Link key={service.slug} href="/#services">
                 {service.name}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -29,10 +30,11 @@ export function Footer() {
           <p className={styles.footLabel}>Company</p>
           <div className={styles.footLinks}>
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
+            <Link href="/case-studies">Case studies</Link>
             <QuoteTrigger>Get a Quote</QuoteTrigger>
             <a href="https://www.odoo.com" target="_blank" rel="noopener">
               About Odoo ↗

@@ -9,9 +9,6 @@ not forgotten. Add to this as things come up.
   doesn't name anyone yet (kept generic on purpose, 2026-09-07). Also feeds
   the JSON-LD `founder` field once there's a name to put there.
 - **Founder portrait.** The Approach section's left column has room for one.
-- **Case study.** One real project with a real outcome. The original design
-  handoff flagged this as "the single biggest missing piece of persuasion
-  on the site."
 - **Client names/logos.** Natural slot near the stats band.
 - **LinkedIn URL.** For the footer and JSON-LD `sameAs`.
 

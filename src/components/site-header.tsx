@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { NAV_LINKS } from "@/lib/nav-links";
 import { Wordmark } from "@/components/wordmark";
@@ -53,9 +54,13 @@ export function SiteHeader() {
         <div className={styles.navRight}>
           <div className={styles.navLinks}>
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className={styles.navLink}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={styles.navLink}
+              >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
           <ThemeToggleButton />
@@ -83,10 +88,10 @@ export function SiteHeader() {
       >
         <nav className={styles.drawerLinks} aria-label="Mobile">
           {NAV_LINKS.map((link, i) => (
-            <a key={link.href} href={link.href} onClick={closeDrawer}>
+            <Link key={link.href} href={link.href} onClick={closeDrawer}>
               <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className={styles.drawerFoot}>

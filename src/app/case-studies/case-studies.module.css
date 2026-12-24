@@ -1,0 +1,210 @@
+/* ── Page intro (index + case study) ── */
+.intro {
+  padding-top: 200px;
+}
+
+.header {
+  padding: 200px 48px 88px;
+}
+
+.client {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.2;
+  color: var(--acid);
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(38px, 5.4vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+}
+
+.lede {
+  color: var(--paper-dim);
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 54ch;
+  margin-top: 36px;
+}
+
+.indexLede {
+  margin-bottom: 72px;
+}
+
+/* ── Stats ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 56px 40px;
+  border-right: 1px solid var(--hairline);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat dd {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(34px, 3.2vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--acid);
+}
+
+.stat dt {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--paper-dim);
+}
+
+/* ── Numbered sections ── */
+.body {
+  padding: 72px 48px 40px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 72px;
+  padding: 72px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.num {
+  display: block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--acid);
+  margin-bottom: 14px;
+}
+
+.row h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.8vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  max-width: 64ch;
+  color: var(--paper-dim);
+  line-height: 1.75;
+}
+
+.copy > * + * {
+  margin-top: 22px;
+}
+
+.copy strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.copy .statement {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(26px, 2.3vw, 36px);
+  line-height: 1.25;
+  color: var(--paper);
+  margin-bottom: 30px;
+}
+
+.copy ul {
+  list-style: none;
+}
+
+.copy li {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.copy li:last-child {
+  padding-bottom: 0;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 48px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--paper-dim);
+  transition: color 0.25s;
+}
+
+.back:hover {
+  color: var(--acid);
+}
+
+@media (max-width: 1080px) {
+  .intro {
+    padding-top: 152px;
+  }
+  .header {
+    padding: 152px 24px 64px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 40px 24px;
+  }
+  .stat:nth-child(2n) {
+    border-right: none;
+  }
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .body {
+    padding: 32px 24px 24px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding-top: 128px;
+  }
+  .header {
+    padding: 128px 20px 48px;
+  }
+  .lede {
+    font-size: 17px;
+    margin-top: 24px;
+  }
+  .indexLede {
+    margin-bottom: 44px;
+  }
+  .stat {
+    padding: 28px 20px;
+  }
+  .body {
+    padding: 16px 20px;
+  }
+  .row {
+    padding: 44px 0;
+  }
+}
